@@ -113,14 +113,15 @@
   }
   function open(card, trigger){
     var link = card.querySelector('.card-link');
+    var apk = card.querySelector('.card-apk');
     var url = link ? link.href : '';
     var name = (card.querySelector('h3') || {}).textContent || 'Project';
     lastFocus = trigger;
     title.textContent = name;
     teardown();
     if(!url){
-      var ask = WA + encodeURIComponent('Hello David, I saw ' + name + ' on your portfolio and I would like to get the APK.');
-      setOpen(ask, 'Message me to get the APK');
+      var ask = apk ? apk.href : WA + encodeURIComponent('Hello David, I saw ' + name + ' on your portfolio and I would like to get the APK.');
+      setOpen(ask, 'DM for APK file');
       showDetail(card, name + ' is an Android app (APK) without a public website, so there is no live preview. Message me on WhatsApp to get it.');
     } else if(BLOCKED.indexOf(host(url)) !== -1){
       setOpen(url, 'Open in New Tab');
@@ -150,9 +151,10 @@
   document.querySelectorAll('.work-grid .card').forEach(function(card){
     var body = card.querySelector('.card-body');
     var link = card.querySelector('.card-link');
+    var apk = card.querySelector('.card-apk');
     var actions = document.createElement('div');
     actions.className = 'card-actions';
-    if(link) actions.appendChild(link);
+    if(link) actions.appendChild(link); else if(apk) actions.appendChild(apk);
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'card-preview';

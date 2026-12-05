@@ -138,6 +138,8 @@ strong{font-weight:600;color:var(--text)}
 .card-tags .flag.new{background:#ccfbf1;color:#0f766e}
 .card-link{font-weight:600;font-size:.9rem;color:var(--text);transition:color .18s}
 .card-link:hover{color:var(--accent)}
+.card-apk{font-weight:600;font-size:.9rem;color:#15803d}
+.card-apk:hover{text-decoration:underline}
 .card-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.35rem}
 .card-preview{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;padding:.45rem .95rem;border-radius:999px;font-weight:600;font-size:.85rem;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(13,148,136,.22);transition:transform .18s,background .18s}
 .card-preview:hover{transform:translateY(-2px);background:rgba(13,148,136,.15)}
