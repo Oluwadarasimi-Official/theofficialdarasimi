@@ -20,40 +20,39 @@
 (function(){
   var btn = document.getElementById('menuBtn');
   var links = document.getElementById('navLinks');
-  btn.addEventListener('click', function(){
-    btn.classList.toggle('open');
-    links.classList.toggle('open');
-  });
-  links.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      btn.classList.remove('open');
-      links.classList.remove('open');
-    });
-  });
+  if(!btn || !links) return;
+  function set(open){
+    btn.classList.toggle('open', open);
+    links.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); set(!links.classList.contains('open')); });
+  links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('click', function(e){ if(links.classList.contains('open') && !links.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 900) set(false); });
 })();
 
-// Light / dark theme toggle (persisted)
-(function(){
-  var root = document.documentElement;
-  var btn = document.getElementById('themeToggle');
-  if(!btn) return;
-  var saved = null;
-  try{ saved = localStorage.getItem('portfolio-theme'); }catch(e){}
-  if(saved === 'light' || saved === 'dark'){ root.setAttribute('data-theme', saved); }
-  btn.addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try{ localStorage.setItem('portfolio-theme', next); }catch(e){}
-  });
-})();
 
-// Nav shadow on scroll
+// Nav background on scroll + active section link
 (function(){
   var nav = document.getElementById('nav');
-  window.addEventListener('scroll', function(){
-    nav.style.boxShadow = window.scrollY > 10 ? '0 8px 30px rgba(0,0,0,.45)' : 'none';
-  }, {passive:true});
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){ var t = document.querySelector(a.getAttribute('href')); if(t) io.observe(t); });
 })();
+
+// Footer year
+(function(){ var y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear(); })();
 
 // Project preview modal (live site in an iframe, loaded only on click)
 (function(){
